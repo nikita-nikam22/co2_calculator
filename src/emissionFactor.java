@@ -29,6 +29,9 @@ public class emissionFactor {
             case TRAIN:
                 return new emissionFactor(transport,40);    
 
+            case FLIGHT:
+                return new emissionFactor(transport, 250);    
+
             case CAR:
                 throw new IllegalArgumentException("Please select a specific car model -")   ;
                 
