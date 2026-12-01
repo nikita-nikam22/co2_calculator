@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding= "UTF-8"?>
+< project name= co2_calculator" default="compile" basedir=".">
+
+<property name ="src.dor" value="src"/>
+<property name ="build" value="build/classes"/>
+
+<target name="clean">
+    <delete dir ="build"/>
+</target>
+
+<target name ="compile" depends="clean">
+< mkdir dir ="${build.dir}"/>
+
+<javac
+    dir="${src.dir}"
+    destdir="${build.dir}"
+    inclideantruntime="false"
+    ecnoding="UTF=8"
+    />
+
+
+    </target>
+
+    <target name ="run" depends="complile">
+
+    <java 
+    classname="main"
+    classpath="${build.dir}"
+   fork="true"
+    />
+</target>
+
+</project>
+
