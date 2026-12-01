@@ -5,5 +5,6 @@ public enum transportMode
     BIKE,
     CAR,
     BUS,
-    TRAIN
+    TRAIN,
+    FLIGHT
 }
