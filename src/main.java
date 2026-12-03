@@ -112,9 +112,9 @@ public class main {
             System.out.println("\n Select car Number:");
             int carChoice =scanner.nextInt();
             if(carChoice < 1 || carChoice> cars.size()){
-            System.out.println("\n Invalid car selection.");
-            scanner.close();
-            return;
+            System.out.println("\n Invalid car selection. Please try again.");
+            i--;
+            continue;
 
         }
         carModel selectedCar = cars.get(carChoice -1);
