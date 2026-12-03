@@ -130,6 +130,11 @@ public class main {
     System.out.println("Enter Distance in km:");
     double distance =scanner.nextDouble();
     
+    if (distance <=0){
+        System.out.println("Invalid Distanve. Please enter a positive value");
+        i--;
+        continue;
+    }
      System.out.println("-------------------------------------------");
     System.out.println("Enter travel frequency:");
     int frequency = scanner.nextInt();
