@@ -139,6 +139,13 @@ public class main {
     System.out.println("Enter travel frequency:");
     int frequency = scanner.nextInt();
 
+    if(frequency <=0)
+    {
+        System.out.println("Invalid Frequency. Please enter positive number");
+        i--;
+        continue;
+    }
+
     double result = co2EmissionCalc.calculateCo2(distance, frequency, factor);
 
     travelEntry entry= new travelEntry(selectedPurpose, selectedTransport, distance, frequency, factor);
