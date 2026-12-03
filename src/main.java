@@ -2,7 +2,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.ArrayList;
 
-public class main {
+public class Main {
     public static void main(String[] args)
     {
         Scanner scanner = new Scanner(System.in);
@@ -146,9 +146,11 @@ public class main {
         continue;
     }
 
-    double result = co2EmissionCalc.calculateCo2(distance, frequency, factor);
+    //double result = co2EmissionCalc.calculateCo2(distance, frequency, factor);
 
     travelEntry entry= new travelEntry(selectedPurpose, selectedTransport, distance, frequency, factor);
+
+    double result  = entry.getTotalEmisssion();
 
     journeys.add(entry);
     if (selectedPurpose == travelPurpose.University){
@@ -163,9 +165,9 @@ public class main {
     System.out.println("------------------------------------------");
     System.out.println("Purpose: "+selectedPurpose);
     System.out.println("Transport:   " +selectedTransport);
-    System.out.println("Distance:    " +distance + "km");
+    System.out.println("Distance:    " +distance+ "km");
     System.out.println("Frequency:   " + frequency);
-    System.out.println("Emisson factor:      " +factor+ "g/km");
+    System.out.println("Emisson factor:    " +factor+ "g/km");
     System.out.println("total Co2 emisssion  " +result + "kg");
 } 
 
@@ -182,7 +184,7 @@ if (ans.equalsIgnoreCase("no")){
 }
 
     System.out.println("------------------------------------------");
-System.out.println("Final Report");
+    System.out.println("Final Report");
 
     System.out.println("------------------------------------------");
 
