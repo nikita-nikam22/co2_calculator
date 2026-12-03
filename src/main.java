@@ -91,9 +91,9 @@ public class main {
 
             default:
 
-            System.out.println( "Invalid choice");
-            scanner.close();
-            return;
+            System.out.println( "Invalid choice. Please select again");
+            i--;
+            continue;
             
         }
 
