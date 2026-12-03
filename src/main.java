@@ -43,6 +43,7 @@ public class main {
 
         if(numberOfsegment <=0) {
             System.out.println("Please enter at least one segment.");
+            continue;
         }
     
         for (int i=0; i<numberOfsegment; i++)
