@@ -1,3 +1,4 @@
+
 public class emissionFactor {
     private final transportMode transport;
     private final double gramsPerKm;
