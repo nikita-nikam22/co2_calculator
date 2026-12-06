@@ -2,7 +2,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.ArrayList;
 
-public class Main {
+public class main {
     public static void main(String[] args)
     {
         Scanner scanner = new Scanner(System.in);
