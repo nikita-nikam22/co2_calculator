@@ -24,7 +24,7 @@ public class carModel {
     }
 
     public String getFullName(){
-          return brand +""+ model;
+          return brand +"  "+ model;
 
     }     
 
