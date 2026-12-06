@@ -1,3 +1,4 @@
+package app;
 public class co2EmissionCalc {
 
     public static double calculateCo2(
