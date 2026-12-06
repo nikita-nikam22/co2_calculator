@@ -4,6 +4,9 @@
 <property name ="src.dir" value="src"/>
 <property name ="build.dir" value="build/classes"/>
 
+<property name="test.build.dir" value="build/test-classes"/>
+<property name="junit.jar" value="lib/junit-platform-console-standalone-1.14.0.jar"/>
+
 <target name="clean">
     <delete dir ="build"/>
 </target>
@@ -29,6 +32,37 @@
     classpath="${build.dir}"
    fork="true"
     />
+</target>
+
+<target name="test" depends="compile">
+    <mkdir dir="${test.build.dir}"/>
+
+    <path id="test.compile.classpath">
+        <pathelement location="${build.dir}"/>
+        <pathelement location="${junit.jar}"/>
+    </path>
+
+    <javac srcdir="test" destdir="${test.build.dir}"
+           includeantruntime="false" encoding="UTF8" release="23"
+           classpathref="test.compile.classpath"/>
+
+    <path id="test.runtime.classpath">
+        <pathelement location="${build.dir}"/>
+        <pathelement location="${test.build.dir}"/>
+    </path>
+    <pathconvert property="test.runtime.classpath.string"
+                 refid="test.runtime.classpath"/>
+
+    <exec executable="java" failonerror="true">
+        <arg value="-jar"/>
+        <arg value="${junit.jar}"/>
+        <arg value="execute"/>
+        <arg value="--class-path"/>
+        <arg value="${test.runtime.classpath.string}"/>
+        <arg value="--scan-class-path"/>
+        <arg value="--reports-dir"/>
+        <arg value="build/test-reports"/>
+    </exec>
 </target>
 
 </project>
