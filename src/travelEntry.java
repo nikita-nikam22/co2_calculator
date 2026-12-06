@@ -1,3 +1,4 @@
+import app.co2EmissionCalc;
 public class travelEntry {
     
     private travelPurpose purpose;
@@ -23,7 +24,7 @@ public travelEntry(
 
     }
 
-    public transportMode gTransportMode()
+    public transportMode getTransportMode()
     {
         return transport;
 
@@ -43,7 +44,7 @@ public travelEntry(
         return emissionFactor;
     }
 
-    public double getTotalEmisssion()
+    public double getTotalEmission()
     {
         return totalemission;
     }
