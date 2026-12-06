@@ -150,7 +150,7 @@ public class Main {
 
     travelEntry entry= new travelEntry(selectedPurpose, selectedTransport, distance, frequency, factor);
 
-    double result  = entry.getTotalEmisssion();
+    double result  = entry.getTotalEmission();
 
     journeys.add(entry);
     if (selectedPurpose == travelPurpose.University){
