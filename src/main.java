@@ -3,7 +3,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 
 public class main {
-       public static void runner(String[] args)
+       public static void main(String[] args)
     {
         Scanner scanner = new Scanner(System.in);
 
@@ -38,7 +38,7 @@ public class main {
               continue;
         }
 
-        System.out.println(" how many transportation segment do you use?");
+        System.out.println(" How many transportation segment do you use?");
         int numberOfsegment =scanner.nextInt();
 
         if(numberOfsegment <=0) {
@@ -131,7 +131,7 @@ public class main {
     double distance =scanner.nextDouble();
     
     if (distance <=0){
-        System.out.println("Invalid Distanve. Please enter a positive value");
+        System.out.println("Invalid Distance. Please enter a positive value");
         i--;
         continue;
     }
@@ -141,7 +141,7 @@ public class main {
 
     if(frequency <=0)
     {
-        System.out.println("Invalid Frequency. Please enter positive number");
+        System.out.println("Invalid Frequency. Please enter a positive number");
         i--;
         continue;
     }
@@ -167,8 +167,8 @@ public class main {
     System.out.println("Transport:   " +selectedTransport);
     System.out.println("Distance:    " +distance+ "km");
     System.out.println("Frequency:   " + frequency);
-    System.out.println("Emisson factor:    " +factor+ "g/km");
-    System.out.println("total Co2 emisssion  " +result + "kg");
+    System.out.println("Emission factor:    " +factor+ "g/km");
+    System.out.println("total Co2 emission  " +result + "kg");
 } 
 
 System.out.print("\n do you want to add another journey? (yes/no):");

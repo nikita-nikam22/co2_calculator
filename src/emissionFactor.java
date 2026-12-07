@@ -1,16 +1,13 @@
 
 public class emissionFactor {
-    private final transportMode transport;
+    
     private final double gramsPerKm;
 
-    public emissionFactor(transportMode transport, double gramsPerKm){
-        this.transport = transport;
+    public emissionFactor(double gramsPerKm){
+ 
         this.gramsPerKm = gramsPerKm;
     }
     
-    public transportMode getTransport(){
-        return transport;
-    }
     public double getGramsPerKm(){
         return gramsPerKm;
 
@@ -19,19 +16,19 @@ public class emissionFactor {
         switch (transport)
         {
             case WALKING:
-                return new emissionFactor(transport,0);
+                return new emissionFactor(0);
 
             case BIKE:
-                return new emissionFactor(transport,0);
+                return new emissionFactor(0);
                 
             case BUS:
-                return new emissionFactor(transport,80);
+                return new emissionFactor(80);
                 
             case TRAIN:
-                return new emissionFactor(transport,40);    
+                return new emissionFactor(40);    
 
             case FLIGHT:
-                return new emissionFactor(transport, 250);    
+                return new emissionFactor( 250);    
 
             case CAR:
                 throw new IllegalArgumentException("Please select a specific car model -")   ;

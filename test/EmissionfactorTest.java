@@ -38,11 +38,12 @@ public class EmissionfactorTest {
         }
 
         
-  /*   @Test 
-    public void CarEmission(){
-        emissionFactor factor = emissionFactor.getFactor(transportMode.BUS);
-        assertEquals(80, factor.getGramsPerKm());
-        }
-   */
+  @Test
+    public void CarRequiresSpecificModel() {
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> emissionFactor.getFactor(transportMode.CAR)
+    );
+}
 
 }
