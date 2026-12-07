@@ -8,6 +8,13 @@
 <property name="test.build.dir" value="build/test-classes"/>
 <property name="junit.jar" value="lib/junit-platform-console-standalone-1.14.0.jar"/>
 
+<property name="spotbugs.version" value="4.10.5"/>
+<property name="spotbugs.home"
+          location="${basedir}/build/spotbugs-tool/spotbugs-${spotbugs.version}"/>
+<property name="spotbugs.archive"
+          location="${basedir}/build/spotbugs-${spotbugs.version}.zip"/>
+
+
 <typedef resource="org/apache/ivy/ant/antlib.xml"
          uri="antlib:org.apache.ivy.ant"
          classpath="lib/ivy-2.5.3.jar"/>
@@ -112,6 +119,32 @@
         <arg value="--classPath"/>
         <arg value="${build.dir},${test.build.dir}"/>
     </java>
+</target>
+
+
+<target name="resolve-spotbugs">
+    <mkdir dir="${basedir}/build/spotbugs-tool"/>
+    <get src="https://github.com/spotbugs/spotbugs/releases/download/${spotbugs.version}/spotbugs-${spotbugs.version}.zip"
+         dest="${spotbugs.archive}"/>
+    <unzip src="${spotbugs.archive}"
+           dest="${basedir}/build/spotbugs-tool"/>
+</target>
+
+  <!-- SpotBugs Static Analysis -->
+
+<target name="spotbugs" depends="compile,resolve-spotbugs">
+    <taskdef resource="edu/umd/cs/findbugs/anttask/tasks.properties"
+             classpath="${spotbugs.home}/lib/spotbugs-ant.jar"/>
+
+    <mkdir dir="${basedir}/build/spotbugs"/>
+    <spotbugs home="${spotbugs.home}"
+              output="html"
+              outputFile="${basedir}/build/spotbugs/spotbugs.html"
+              effort="max"
+              reportLevel="low">
+        <class location="${basedir}/${build.dir}"/>
+        <sourcePath path="${basedir}/${src.dir}"/>
+    </spotbugs>
 </target>
 
 </project>
