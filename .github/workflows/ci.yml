@@ -94,3 +94,35 @@ jobs:
           name: spotbugs-report
           path: build/spotbugs/spotbugs.html
           if-no-files-found: warn
+
+
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Install scc
+        run: |
+          go install github.com/boyter/scc/v4@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Download Apache Ivy
+        run: |
+          mkdir -p lib
+          curl -fsSL https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar -o lib/ivy-2.5.3.jar
+
+      - name: Generate metrics
+        run: ant metrics
+
+      - name: Upload metrics reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scc-metrics
+          path: build/metrics/
+          if-no-files-found: warn

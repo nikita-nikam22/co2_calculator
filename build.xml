@@ -147,5 +147,24 @@
     </spotbugs>
 </target>
 
+<target name="metrics">
+    <mkdir dir="build/metrics"/>
+    <exec executable="scc" failonerror="true">
+        <arg value="--format"/>
+        <arg value="json"/>
+        <arg value="-o"/>
+        <arg value="build/metrics/scc.json"/>
+        <arg value="src"/>
+    </exec>
+    <exec executable="scc" failonerror="true">
+    <arg value="--report=build/metrics/scc.html"/>
+    <arg value="--report-title"/>
+    <arg value="CO2 Calculator Metrics"/>
+    <arg value="--report-skip"/>
+    <arg value="cocomo"/>
+    <arg value="src"/>
+</exec>
+</target>
+
 </project>
 
