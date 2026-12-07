@@ -12,6 +12,9 @@
          uri="antlib:org.apache.ivy.ant"
          classpath="lib/ivy-2.5.3.jar"/>
 
+
+<!-- Dependency Resolution -->
+
 <target name="resolve-pitest">
     <ivy:resolve file="ivy.xml"/>
    <ivy:retrieve pattern="lib/[artifact]-[revision]-[type](-[classifier]).[ext]"/>
@@ -20,6 +23,9 @@
 <target name="clean">
     <delete dir ="build"/>
 </target>
+
+
+<!-- Compilation and Execution -->
 
 <target name="compile" depends="clean">
  <mkdir dir="${build.dir}"/>
@@ -33,8 +39,6 @@
     debug="true"
     debuglevel="source,lines"
     />
-
-
     </target>
 
     <target name="run" depends="compile">
@@ -45,6 +49,10 @@
    fork="true"
     />
 </target>
+
+
+<!-- JUnit Testing -->
+
 
 <target name="test" depends="compile">
     <mkdir dir="${test.build.dir}"/>
@@ -79,12 +87,17 @@
     </exec>
 </target>
 
+
+<!-- PITest Mutation Testing -->
+
+
 <target name="mutation-test" depends="test,resolve-pitest">
     <java classname="org.pitest.mutationtest.commandline.MutationCoverageReport"
           fork="true" failonerror="true">
         <classpath>
             <fileset dir="lib">
                 <include name="*.jar"/>
+                <exclude name="junit-platform-console-standalone-*.jar"/>
             </fileset>
         </classpath>
 
@@ -95,9 +108,9 @@
         <arg value="--targetClasses"/>
         <arg value="app.co2EmissionCalc*,carModel*,emissionFactor*,travelEntry*"/>
         <arg value="--targetTests"/>
-        <arg value="*Test"/>
+        <arg value="CarmodelTest,Co2EmissionTest,EmissionfactorTest,TravelEntryTest"/>
         <arg value="--classPath"/>
-        <arg value="${build.dir},${test.build.dir},${junit.jar}"/>
+        <arg value="${build.dir},${test.build.dir}"/>
     </java>
 </target>
 
