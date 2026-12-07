@@ -21,9 +21,16 @@ jobs:
       with:
         java-version: '23'
         distribution: 'temurin'
+
+    - name: download apache Ivy
+      run: |
+            mkdir -p lib
+            curl -fsSL https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar -o lib/ivy-2.5.3.jar      
+  
     - name: Build with Ant
       run: ant -noinput -buildfile build.xml
  
+
   unit-test:
     runs-on: ubuntu-latest
 
@@ -37,9 +44,21 @@ jobs:
           java-version: '23'
           distribution: 'temurin'
 
-      - name: Run unit tests with Ant
-        run: ant test
+      - name: download apache Ivy
+        run: |
+            mkdir -p lib
+            curl -fsSL https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar -o lib/ivy-2.5.3.jar
 
+      - name: Run unit tests with PIT with Ant
+        run: ant mutation-test
+
+      - name: Upload PIT HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pit-report
+          path: build/pit-reports/
+          if-no-files-found: warn
 
       - name: Upload JUnit test reports
         if: always()
@@ -47,3 +66,5 @@ jobs:
         with:
           name: junit-reports
           path: build/test-reports/
+
+      
