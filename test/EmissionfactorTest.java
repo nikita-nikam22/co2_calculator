@@ -1,3 +1,5 @@
+// Tests that every transport mode receives the expected emission factor.
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

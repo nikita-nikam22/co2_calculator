@@ -1,3 +1,5 @@
+
+// Tests that travel data is stored correctly and its emissions are calculated.
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
