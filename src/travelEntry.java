@@ -1,3 +1,5 @@
+//This file Stores one travel segment and its calculated CO2 emissions.
+
 import app.co2EmissionCalc;
 public class travelEntry {
     

@@ -1,3 +1,5 @@
+//This file provides the emission factor for a transport mode.
+
 
 public class emissionFactor {
     
@@ -28,7 +30,7 @@ public class emissionFactor {
                 return new emissionFactor(40);    
 
             case FLIGHT:
-                return new emissionFactor( 250);    
+                return new emissionFactor(250);    
 
             case CAR:
                 throw new IllegalArgumentException("Please select a specific car model -")   ;

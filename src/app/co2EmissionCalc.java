@@ -1,3 +1,5 @@
+ //Calculates total CO2 emissions for a travel segment.
+
 package app;
 public class co2EmissionCalc {
 
