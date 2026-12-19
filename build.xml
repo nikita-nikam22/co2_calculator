@@ -51,7 +51,7 @@
     <target name="run" depends="compile">
 
     <java 
-    classname="main"
+    classname="Main"
     classpath="${build.dir}"
    fork="true"
     />
@@ -113,7 +113,7 @@
         <arg value="--sourceDirs"/>
         <arg value="src"/>
         <arg value="--targetClasses"/>
-        <arg value="app.co2EmissionCalc*,carModel*,emissionFactor*,travelEntry*"/>
+        <arg value="app.Co2EmissionCalc*,CarModel*,EmissionFactor*,TravelEntry*"/>
         <arg value="--targetTests"/>
         <arg value="CarmodelTest,Co2EmissionTest,EmissionfactorTest,TravelEntryTest"/>
         <arg value="--classPath"/>

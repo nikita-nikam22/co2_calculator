@@ -1,6 +1,6 @@
 // Categories used to separate university and home-country travel totals.
 
-public enum travelPurpose
+public enum TravelPurpose
 {
     University,
     Home_country

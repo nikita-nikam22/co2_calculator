@@ -8,34 +8,34 @@ public class EmissionfactorTest {
     
     @Test 
     public void WalkingEmission(){
-        emissionFactor factor = emissionFactor.getFactor(transportMode.WALKING);
+        EmissionFactor factor = EmissionFactor.getFactor(TransportMode.WALKING);
         assertEquals(0, factor.getGramsPerKm());
         }
 
             
     @Test 
     public void BusEmission(){
-        emissionFactor factor = emissionFactor.getFactor(transportMode.BUS);
+        EmissionFactor factor = EmissionFactor.getFactor(TransportMode.BUS);
         assertEquals(80, factor.getGramsPerKm());
         }
 
     @Test 
     public void BikeEmission(){
-        emissionFactor factor = emissionFactor.getFactor(transportMode.BIKE);
+        EmissionFactor factor = EmissionFactor.getFactor(TransportMode.BIKE);
         assertEquals(0, factor.getGramsPerKm());
         }
 
         
     @Test 
     public void TrainEmission(){
-        emissionFactor factor = emissionFactor.getFactor(transportMode.TRAIN);
+        EmissionFactor factor = EmissionFactor.getFactor(TransportMode.TRAIN);
         assertEquals(40, factor.getGramsPerKm());
         }
 
         
     @Test 
     public void FlightEmission(){
-        emissionFactor factor = emissionFactor.getFactor(transportMode.FLIGHT);
+        EmissionFactor factor = EmissionFactor.getFactor(TransportMode.FLIGHT);
         assertEquals(250, factor.getGramsPerKm());
         }
 
@@ -44,7 +44,7 @@ public class EmissionfactorTest {
     public void CarRequiresSpecificModel() {
     assertThrows(
         IllegalArgumentException.class,
-        () -> emissionFactor.getFactor(transportMode.CAR)
+        () -> EmissionFactor.getFactor(TransportMode.CAR)
     );
 }
 

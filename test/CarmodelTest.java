@@ -10,7 +10,7 @@ public class CarmodelTest {
      @Test
     public void testCarListContainsTenModels() {
 
-        List<carModel> cars = carModel.getAllCars();
+        List<CarModel> cars = CarModel.getAllCars();
 
         assertEquals(10, cars.size());
     }
@@ -18,7 +18,7 @@ public class CarmodelTest {
     @Test
     public void testCarBrand() {
 
-        List<carModel> cars = carModel.getAllCars();
+        List<CarModel> cars = CarModel.getAllCars();
 
         assertEquals("volkswagen", cars.get(0).getBrand());
     }
@@ -26,7 +26,7 @@ public class CarmodelTest {
     @Test
     public void testCarModelName() {
 
-        List<carModel> cars = carModel.getAllCars();
+        List<CarModel> cars = CarModel.getAllCars();
 
         assertEquals("VW Tiguan", cars.get(0).getModel());
     }
@@ -34,7 +34,7 @@ public class CarmodelTest {
     @Test
     public void testCarEmissionValue() {
 
-        List<carModel> cars = carModel.getAllCars();
+        List<CarModel> cars = CarModel.getAllCars();
 
         assertEquals(34, cars.get(0).getWLTPemission());
     }
@@ -42,7 +42,7 @@ public class CarmodelTest {
     @Test
     public void testFullCarName() {
 
-        List<carModel> cars = carModel.getAllCars();
+        List<CarModel> cars = CarModel.getAllCars();
 
         assertEquals("volkswagen  VW Tiguan",
                 cars.get(0).getFullName());
@@ -51,9 +51,9 @@ public class CarmodelTest {
     @Test
     public void testAllCarsHaveValidEmissionValues() {
 
-        List<carModel> cars = carModel.getAllCars();
+        List<CarModel> cars = CarModel.getAllCars();
 
-        for (carModel car : cars) {
+        for (CarModel car : cars) {
             assertTrue(car.getWLTPemission() >= 0);
         }
     }

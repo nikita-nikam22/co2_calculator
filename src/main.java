@@ -2,15 +2,15 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.ArrayList;
 
-public class main {
+public class Main {
        public static void main(String[] args)
     {
         Scanner scanner = new Scanner(System.in);
 
-        double UniversityTotal =0.0;
+        double UniversityTotal = 0.0;
         double HomeCountryTotal= 0.0;
 
-        List<travelEntry> journeys =new ArrayList<>();
+        List<TravelEntry> journeys =new ArrayList<>();
         boolean addAnotherJourney =true;
        
         while (addAnotherJourney) {     
@@ -26,13 +26,13 @@ public class main {
 
         int PurposeChoice = scanner.nextInt();
 
-        travelPurpose selectedPurpose;
+        TravelPurpose selectedPurpose;
         if(PurposeChoice ==1)
         {
-            selectedPurpose=travelPurpose.University;
+            selectedPurpose=TravelPurpose.University;
 
         }else if (PurposeChoice ==2){
-            selectedPurpose =travelPurpose.Home_country;
+            selectedPurpose =TravelPurpose.Home_country;
         }else {
             System.out.println("Invalid Choice.");
               continue;
@@ -62,31 +62,31 @@ public class main {
 
         int ch = scanner.nextInt();
 
-        transportMode selectedTransport;
+        TransportMode selectedTransport;
          
         switch (ch) {
             case 1:
-                selectedTransport = transportMode.WALKING;
+                selectedTransport = TransportMode.WALKING;
                 break;
             
             case 2:
-                selectedTransport = transportMode.BIKE;
+                selectedTransport = TransportMode.BIKE;
                 break;
                 
             case 3:
-                selectedTransport = transportMode.CAR ;
+                selectedTransport = TransportMode.CAR ;
                 break;
 
             case 4:
-                selectedTransport = transportMode.BUS;
+                selectedTransport = TransportMode.BUS;
                 break;
 
             case 5:
-                selectedTransport = transportMode.TRAIN; 
+                selectedTransport = TransportMode.TRAIN;
                 break; 
 
             case 6: 
-                selectedTransport =transportMode.FLIGHT;
+                selectedTransport =TransportMode.FLIGHT;
                break;
 
             default:
@@ -98,8 +98,8 @@ public class main {
         }
 
         double factor;
-        if (selectedTransport  == transportMode.CAR){
-            List<carModel> cars =carModel.getAllCars();
+        if (selectedTransport  == TransportMode.CAR){
+            List<CarModel> cars =CarModel.getAllCars();
             
             System.out.println("-------------------------------------------");
             System.out.println("\n Available Car Models: ");
@@ -117,12 +117,12 @@ public class main {
             continue;
 
         }
-        carModel selectedCar = cars.get(carChoice -1);
+        CarModel selectedCar = cars.get(carChoice -1);
         factor = selectedCar.getWLTPemission();
         System.out.println("Selected car:" +selectedCar.getFullName());
     }else
     {
-        emissionFactor selectedFactor = emissionFactor.getFactor(selectedTransport);
+        EmissionFactor selectedFactor = EmissionFactor.getFactor(selectedTransport);
         factor = selectedFactor.getGramsPerKm();
 
     }
@@ -145,15 +145,12 @@ public class main {
         i--;
         continue;
     }
-
-    //double result = co2EmissionCalc.calculateCo2(distance, frequency, factor);
-
-    travelEntry entry= new travelEntry(selectedPurpose, selectedTransport, distance, frequency, factor);
+    TravelEntry entry= new TravelEntry(selectedPurpose, selectedTransport, distance, frequency, factor);
 
     double result  = entry.getTotalEmission();
 
     journeys.add(entry);
-    if (selectedPurpose == travelPurpose.University){
+    if (selectedPurpose == TravelPurpose.University){
         UniversityTotal +=result;
     }else {
         HomeCountryTotal += result;

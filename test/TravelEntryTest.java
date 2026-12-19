@@ -9,16 +9,16 @@ public class TravelEntryTest {
     @Test
     public void testUniversityTravelEntry() {
 
-        travelEntry entry = new travelEntry(
-                travelPurpose.University,
-                transportMode.BUS,
+        TravelEntry entry = new TravelEntry(
+                TravelPurpose.University,
+                TransportMode.BUS,
                 100,
                 2,
                 80
         );
 
-        assertEquals(travelPurpose.University, entry.getPurpose());
-        assertEquals(transportMode.BUS, entry.getTransportMode());
+        assertEquals(TravelPurpose.University, entry.getPurpose());
+        assertEquals(TransportMode.BUS, entry.getTransportMode());
         assertEquals(100, entry.getDistance());
         assertEquals(2, entry.getFrequency());
         assertEquals(80, entry.getEmissionFactor());
@@ -28,16 +28,16 @@ public class TravelEntryTest {
     @Test
     public void testHomeCountryTravelEntry() {
 
-        travelEntry entry = new travelEntry(
-                travelPurpose.Home_country,
-                transportMode.FLIGHT,
+        TravelEntry entry = new TravelEntry(
+                TravelPurpose.Home_country,
+                TransportMode.FLIGHT,
                 200,
                 1,
                 250
         );
 
-        assertEquals(travelPurpose.Home_country, entry.getPurpose());
-        assertEquals(transportMode.FLIGHT, entry.getTransportMode());
+        assertEquals(TravelPurpose.Home_country, entry.getPurpose());
+        assertEquals(TransportMode.FLIGHT, entry.getTransportMode());
         assertEquals(200, entry.getDistance());
         assertEquals(1, entry.getFrequency());
         assertEquals(250, entry.getEmissionFactor());
@@ -47,9 +47,9 @@ public class TravelEntryTest {
     @Test
     public void testZeroEmissionTravelEntry() {
 
-        travelEntry entry = new travelEntry(
-                travelPurpose.University,
-                transportMode.BIKE,
+        TravelEntry entry = new TravelEntry(
+                TravelPurpose.University,
+                TransportMode.BIKE,
                 10,
                 5,
                 0
@@ -61,16 +61,16 @@ public class TravelEntryTest {
     @Test
     public void testTravelEntryGetters() {
 
-        travelEntry entry = new travelEntry(
-                travelPurpose.Home_country,
-                transportMode.TRAIN,
+        TravelEntry entry = new TravelEntry(
+                TravelPurpose.Home_country,
+                TransportMode.TRAIN,
                 150,
                 2,
                 40
         );
 
-        assertEquals(travelPurpose.Home_country, entry.getPurpose());
-        assertEquals(transportMode.TRAIN, entry.getTransportMode());
+        assertEquals(TravelPurpose.Home_country, entry.getPurpose());
+        assertEquals(TransportMode.TRAIN, entry.getTransportMode());
         assertEquals(150, entry.getDistance());
         assertEquals(2, entry.getFrequency());
         assertEquals(40, entry.getEmissionFactor());

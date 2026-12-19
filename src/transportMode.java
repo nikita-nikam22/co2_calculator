@@ -1,7 +1,7 @@
 
   //Transport modes supported by the CO2 calculator.
 
-public enum transportMode
+public enum TransportMode
 {
     WALKING,
     BIKE,

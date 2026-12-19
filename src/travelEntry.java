@@ -1,32 +1,32 @@
 //This file Stores one travel segment and its calculated CO2 emissions.
 
-import app.co2EmissionCalc;
-public class travelEntry {
+import app.Co2EmissionCalc;
+public class TravelEntry {
     
-    private travelPurpose purpose;
-    private transportMode transport;
+    private TravelPurpose purpose;
+    private TransportMode transport;
     private double distance;
     private int frequency;
     private double emissionFactor;
     private double totalemission;
 
-public travelEntry(
-    travelPurpose purpose, transportMode transport, double distance, int frequency,double emissionFactor){
+public TravelEntry(
+    TravelPurpose purpose, TransportMode transport, double distance, int frequency,double emissionFactor){
         this.purpose =purpose;
         this.transport = transport;
         this.distance = distance;
         this.frequency = frequency;
         this.emissionFactor = emissionFactor;
-         this.totalemission = co2EmissionCalc.calculateCo2(distance, frequency, emissionFactor);
+         this.totalemission = Co2EmissionCalc.calculateCo2(distance, frequency, emissionFactor);
 
     }
 
-    public travelPurpose getPurpose(){
+    public TravelPurpose getPurpose(){
         return purpose;
 
     }
 
-    public transportMode getTransportMode()
+    public TransportMode getTransportMode()
     {
         return transport;
 

@@ -1,11 +1,11 @@
 //This file provides the emission factor for a transport mode.
 
 
-public class emissionFactor {
+public class EmissionFactor {
     
     private final double gramsPerKm;
 
-    public emissionFactor(double gramsPerKm){
+    public EmissionFactor(double gramsPerKm){
  
         this.gramsPerKm = gramsPerKm;
     }
@@ -14,23 +14,21 @@ public class emissionFactor {
         return gramsPerKm;
 
     }
-    public static emissionFactor getFactor(transportMode transport){
+    public static EmissionFactor getFactor(TransportMode transport){
         switch (transport)
         {
             case WALKING:
-                return new emissionFactor(0);
-
             case BIKE:
-                return new emissionFactor(0);
+                return new EmissionFactor(0);
                 
             case BUS:
-                return new emissionFactor(80);
+                return new EmissionFactor(80);
                 
             case TRAIN:
-                return new emissionFactor(40);    
+                return new EmissionFactor(40);
 
             case FLIGHT:
-                return new emissionFactor(250);    
+                return new EmissionFactor(250);
 
             case CAR:
                 throw new IllegalArgumentException("Please select a specific car model -")   ;

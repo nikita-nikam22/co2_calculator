@@ -1,7 +1,7 @@
  //Calculates total CO2 emissions for a travel segment.
 
 package app;
-public class co2EmissionCalc {
+public class Co2EmissionCalc {
 
     public static double calculateCo2(
         double distance,
