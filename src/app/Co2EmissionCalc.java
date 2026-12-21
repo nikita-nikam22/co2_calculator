@@ -8,7 +8,7 @@ public class Co2EmissionCalc {
         int frequency,
         double emissionfactor )
     {
-        double totaldistance = distance + frequency;
+        double totaldistance = distance * frequency;
         double totalemission = totaldistance * emissionfactor;
 
         return totalemission / 1000;
