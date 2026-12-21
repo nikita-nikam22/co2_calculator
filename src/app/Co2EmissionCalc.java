@@ -2,8 +2,6 @@
 
 package app;
 
-import static org.mockito.ArgumentMatchers.anyChar;
-
 public class Co2EmissionCalc {
 
     public static double calculateCo2(
