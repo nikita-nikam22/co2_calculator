@@ -18,7 +18,6 @@ public class Main {
         System.out.println("------------------------------------------");
         System.out.println("Nikitas co2 Calculator");
         System.out.println("------------------------------------------");
-
         System.out.println("1.university Travel");
         System.out.println("2.Home-country Travel");
         System.out.println("Enter your choice:");

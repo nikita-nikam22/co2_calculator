@@ -140,36 +140,7 @@ WLTP emission value. The application currently contains ten car models.
 stores the purpose, transport mode, distance, frequency, emission factor, and
 calculated total.
 
-## Sources and assumptions
 
-The current emission factors and car values are implemented directly in the
-source code. Their original sources have not yet been documented in this
-repository.
-
-Before publishing or submitting the calculator as an authoritative result,
-the following information should be verified and added:
-
-- the organization that published each value;
-- the report or database title;
-- the publication year;
-- the relevant table or page;
-- the exact URL;
-- the date on which the source was checked;
-- whether each value is per passenger-kilometre or per vehicle-kilometre;
-- whether the value includes direct emissions only or lifecycle emissions;
-- any conversion or rounding applied to the original value.
-
-The current project assumes that:
-
-- walking and cycling have zero direct operational emissions;
-- bus and train values are used as passenger-kilometre factors;
-- flight values are used as passenger-kilometre factors;
-- frequency is a multiplier and does not represent a specific period unless
-  the user defines one;
-- the listed car values are suitable for the current calculator model.
-
-These assumptions should be checked against reliable sources before the values
-are presented as scientifically verified.
 
 ## Tests
 
