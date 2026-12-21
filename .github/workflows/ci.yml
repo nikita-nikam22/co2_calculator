@@ -31,7 +31,7 @@ jobs:
       run: ant -noinput -buildfile build.xml
  
 
-  unit-test:
+  unit-test_and_mutation-test:
     runs-on: ubuntu-latest
 
     steps:
