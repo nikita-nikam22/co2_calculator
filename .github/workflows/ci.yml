@@ -25,7 +25,13 @@ jobs:
     - name: download apache Ivy
       run: |
             mkdir -p lib
-            curl -fsSL https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar -o lib/ivy-2.5.3.jar      
+            curl --fail --show-error --location \
+              --retry 5 \
+              --retry-all-errors \
+              --retry-delay 10 \
+              --retry-max-time 120 \
+              https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar \
+              --output lib/ivy-2.5.3.jar
   
     - name: Build with Ant
       run: ant -noinput -buildfile build.xml
@@ -47,7 +53,13 @@ jobs:
       - name: download apache Ivy
         run: |
             mkdir -p lib
-            curl -fsSL https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar -o lib/ivy-2.5.3.jar
+            curl --fail --show-error --location \
+              --retry 5 \
+              --retry-all-errors \
+              --retry-delay 10 \
+              --retry-max-time 120 \
+              https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar \
+              --output lib/ivy-2.5.3.jar
 
       - name: Run unit tests with PIT with Ant
         run: ant mutation-test
@@ -82,7 +94,13 @@ jobs:
       - name: Download Apache Ivy
         run: |
           mkdir -p lib
-          curl -fsSL https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar -o lib/ivy-2.5.3.jar
+          curl --fail --show-error --location \
+            --retry 5 \
+            --retry-all-errors \
+            --retry-delay 10 \
+            --retry-max-time 120 \
+            https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar \
+            --output lib/ivy-2.5.3.jar
 
       - name: Run SpotBugs
         run: ant spotbugs
@@ -114,7 +132,13 @@ jobs:
       - name: Download Apache Ivy
         run: |
           mkdir -p lib
-          curl -fsSL https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar -o lib/ivy-2.5.3.jar
+          curl --fail --show-error --location \
+            --retry 5 \
+            --retry-all-errors \
+            --retry-delay 10 \
+            --retry-max-time 120 \
+            https://repo.maven.apache.org/maven2/org/apache/ivy/ivy/2.5.3/ivy-2.5.3.jar \
+            --output lib/ivy-2.5.3.jar
 
       - name: Generate metrics
         run: ant metrics
