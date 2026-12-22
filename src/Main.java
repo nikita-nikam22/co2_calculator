@@ -12,8 +12,7 @@ public class Main {
 
         List<TravelEntry> journeys =new ArrayList<>();
         boolean addAnotherJourney =true;
-       
-
+    
         while (addAnotherJourney) {     
         
         System.out.println("------------------------------------------");
