@@ -23,6 +23,8 @@ public class Main {
         System.out.println("2.Home-country Travel");
         System.out.println("Enter your choice:");
 
+
+        
         int PurposeChoice = scanner.nextInt();
 
         TravelPurpose selectedPurpose;
